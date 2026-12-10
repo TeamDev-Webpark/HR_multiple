@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { apiPost } from "@/lib/api";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Building2, Lock, User } from "lucide-react";
+import { Lock, User } from "lucide-react";
 
 // 💡 ปรับ Interface ให้ตรงกับที่ Node.js ของเราส่งมา
 interface LoginResponse {
@@ -79,12 +79,14 @@ const Login = () => {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
       <Card className="w-full max-w-md shadow-lg">
         <CardHeader className="space-y-1 border-b">
-          <div className="flex items-center justify-center mb-4">
-            <div className="bg-primary/10 p-3 rounded-lg">
-              <Building2 className="h-8 w-8 text-primary" />
-            </div>
+          <div className="flex items-center justify-center mb-2">
+            <img
+              src="/logo-stacked.png"
+              alt="WEBPARK"
+              className="h-24 w-auto object-contain"
+            />
           </div>
-          <CardTitle className="text-2xl text-center">HR System</CardTitle>
+          <CardTitle className="text-xl text-center">HR System</CardTitle>
           <p className="text-center text-sm text-muted-foreground">
             {t("auth.loginSubtitle")}
           </p>
@@ -180,6 +182,7 @@ const Login = () => {
                     setError("");
                   }}
                 >
+                  
                   {acc.role}: <code className="bg-blue-50 px-1.5 py-0.5 rounded">{acc.username}</code>
                 </button>
               ))}

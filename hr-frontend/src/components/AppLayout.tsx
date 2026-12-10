@@ -133,14 +133,23 @@ const AppLayout = ({ children }: { children: React.ReactNode }) => {
         )}
       >
         {/* Logo */}
-        <div className="flex items-center gap-3 px-4 h-16 border-b border-sidebar-border">
-          <div className="h-8 w-8 rounded-lg gradient-primary flex items-center justify-center text-white font-bold text-sm shrink-0">
-            HR
-          </div>
-          {!collapsed && (
-            <span className="text-white font-semibold text-sm truncate">
-              {t("app.title")}
-            </span>
+        <div className={cn("flex items-center h-16 border-b border-sidebar-border", collapsed ? "justify-center px-2" : "px-4")}>
+          {collapsed ? (
+            <div className="h-9 w-9 rounded-lg bg-white/95 p-1 flex items-center justify-center shadow-sm shrink-0">
+              <img
+                src="/logo-icon.png"
+                alt="WEBPARK"
+                className="h-full w-full object-contain"
+              />
+            </div>
+          ) : (
+            <div className="w-full rounded-lg bg-white/95 px-3 py-1.5 flex items-center justify-center shadow-sm">
+              <img
+                src="/logo.png"
+                alt="WEBPARK"
+                className="h-7 w-auto max-w-full object-contain"
+              />
+            </div>
           )}
         </div>
 
